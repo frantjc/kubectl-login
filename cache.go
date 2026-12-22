@@ -13,6 +13,8 @@ type CacheEntry struct {
 	Exp   time.Time `json:"exp,omitempty"`
 }
 
+//go:generate go tool mockgen -typed -destination=internal/mock/cache.go -package=mock . Cache
+
 type Cache interface {
 	Store(string, string, *CacheEntry) error
 	Load(string, string) (*CacheEntry, bool, error)

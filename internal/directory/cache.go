@@ -45,7 +45,7 @@ func (c Cache) String() string {
 
 // Load implements [Cache].
 func (c Cache) Load(provider, audience string) (*kubectllogin.CacheEntry, bool, error) {
-	rawCacheEntry, err := os.ReadFile(filepath.Join(c.String(), fmt.Sprintf("%s-%s.json", provider, audience)))
+	rawCacheEntry, err := os.ReadFile(c.path(provider, audience))
 	if err != nil {
 		return nil, false, xerrors.Ignore(err, os.ErrNotExist)
 	}
@@ -65,5 +65,13 @@ func (c Cache) Store(provider, audience string, ce *kubectllogin.CacheEntry) err
 	if err := os.MkdirAll(c.String(), 0700); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(c.String(), fmt.Sprintf("%s-%s.json", provider, audience)), rawCacheEntry, 0600)
+	return os.WriteFile(c.path(provider, audience), rawCacheEntry, 0600)
+}
+
+// path returns the file that the token for provider and audience is cached
+// in. Each is escaped so that, for example, a URL audience cannot place the
+// file outside of c or in a directory that does not exist. Typical audiences
+// such as "api.k8s.example.com" are unchanged by the escaping.
+func (c Cache) path(provider, audience string) string {
+	return filepath.Join(c.String(), fmt.Sprintf("%s-%s.json", url.QueryEscape(provider), url.QueryEscape(audience)))
 }

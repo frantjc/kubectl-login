@@ -1,0 +1,65 @@
+"""
+Development tasks for kubectl-login: building and releasing.
+"""
+type KubectlLoginDev {
+  """
+  Builds the kubectl-login binary.
+  """
+  binary(
+    ws: Workspace!,
+    version: String! = "v0.0.0-unknown",
+    goos: String! = "",
+    goarch: String! = "",
+  ): File! {
+    go(ws).build(
+      pkg: "./cmd/kubectl-login",
+      ldflags: "-s -w -X main.version=" + version,
+      goos: goos,
+      goarch: goarch,
+    )
+  }
+
+  """
+  Creates a GitHub release for the latest tag with binaries for each
+  supported platform.
+  """
+  @cache(policy: FunctionCachePolicy.NEVER)
+  release(
+    ws: Workspace!,
+    githubToken: Secret!,
+  ): Void {
+    let src = ws.directory(".", gitignore: true)
+    let tag = src.asGit.latest.ref.trimPrefix("refs/tags/")
+
+    let assets = [] :: [File!]!
+    ["darwin", "linux"].each { goos =>
+      ["amd64", "arm64"].each { goarch =>
+        let bin = binary(ws, version: tag, goos: goos, goarch: goarch)
+        if (goos == "linux") {
+          bin = upx.pack(bin)
+        }
+
+        assets += [
+          archive
+            .tar(
+              src
+                .filter(include: ["README.md", "LICENSE"])
+                .withFile("kubectl-login", bin),
+              gzip: true,
+            )
+            .withName(`kubectl-login-${tag}-${goos}-${goarch}.tar.gz`),
+        ]
+      }
+    }
+
+    let release = gh(githubToken).release("frantjc/kubectl-login", tag)
+
+    release.create(draft: true, generateNotes: true)
+
+    release.upload(assets, clobber: true)
+
+    release.edit(latest: true)
+
+    null
+  }
+}

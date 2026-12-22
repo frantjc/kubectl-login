@@ -1,0 +1,26 @@
+name = "kubectl-login-dev"
+engineVersion = "v1.0.0"
+source = ".dagger"
+
+[runtime]
+  source = "dang"
+
+[[dependencies]]
+  name = "archive"
+  source = "github.com/frantjc/daggerverse/archive@348370fdd7cb9328cd482a8f2b32488f0412e43c"
+
+[[dependencies]]
+  name = "gh"
+  source = "github.com/frantjc/daggerverse/gh@348370fdd7cb9328cd482a8f2b32488f0412e43c"
+
+[[dependencies]]
+  name = "go"
+  source = "github.com/frantjc/daggerverse/go@4a254cd9ec32a227b6dd39838602c28d953b09b8"
+
+[[dependencies]]
+  name = "mise"
+  source = "github.com/frantjc/daggerverse/mise@508ae6fe018a7ca3e82a77027d7a66d88ebaf4cb"
+
+[[dependencies]]
+  name = "upx"
+  source = "github.com/frantjc/daggerverse/upx@348370fdd7cb9328cd482a8f2b32488f0412e43c"

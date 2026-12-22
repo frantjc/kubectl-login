@@ -1,0 +1,15 @@
+[modules.kubectl-login-dev]
+source = "."
+main = true
+
+[modules.go]
+source = "github.com/frantjc/daggerverse/go@4a254cd9ec32a227b6dd39838602c28d953b09b8"
+
+[modules.go.settings]
+gitignore = true
+
+[modules.mise]
+source = "github.com/frantjc/daggerverse/mise@508ae6fe018a7ca3e82a77027d7a66d88ebaf4cb"
+
+[modules.mise.settings]
+gitignore = true

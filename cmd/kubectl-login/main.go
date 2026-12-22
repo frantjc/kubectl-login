@@ -45,9 +45,10 @@ func newKubectlLogin() *cobra.Command {
 			PreRun: func(cmd *cobra.Command, args []string) {
 				// Caches.
 				directory.Register()
-				// Providers.
-				aws.Register()
+				// Providers, in order of preference: inside of GitHub Actions,
+				// prefer its identity over any AWS credentials also present.
 				gha.Register(cmd.ErrOrStderr(), http.DefaultClient)
+				aws.Register()
 			},
 			RunE: func(cmd *cobra.Command, args []string) error {
 				ctx := cmd.Context()
