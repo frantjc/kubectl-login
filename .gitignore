@@ -1,0 +1,13 @@
+# IDE
+.idea/
+
+# macOS
+.DS_Store
+
+# mise
+.mise/
+
+# mkdocs
+site/
+
+.env

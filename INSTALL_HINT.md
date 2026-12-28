@@ -2,7 +2,7 @@
 
 ```sh
 # Using go:
-go install https://github.com/frantjc/kubectl-login/cmd/kubectl-login@main
+go install github.com/frantjc/kubectl-login/cmd/kubectl-login@latest
 # Using mise:
 mise use --global github:frantjc/kubectl-login
 ```
