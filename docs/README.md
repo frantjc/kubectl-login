@@ -1,4 +1,4 @@
-# kubectl-login docs
+# kubectl-login
 
 kubectl-login is a [kubernetes/client-go](https://github.com/kubernetes/client-go) auth exec tool for various OIDC providers. It gets a token for an audience from the first provider that is available, and caches it until shortly before it expires.
 
@@ -78,9 +78,17 @@ kubectl-login tries each provider in this order, and uses the first one that is 
 
 ## Flags
 
-| Flag | Description |
-| --- | --- |
-| `-a`, `--audience` | The audience of the token. |
-| `-c`, `--cache` | Where to cache tokens. Defaults to `file://~/.kube/cache/login`. |
-| `-h`, `--help` | Help for kubectl-login. |
-| `--version` | Print kubectl-login's version. |
+<!-- kubectl-login --help -->
+
+```
+Usage:
+  kubectl-login [flags]
+
+Flags:
+  -a, --audience string   Token audience
+  -c, --cache string      Token cache (default "file://~/.kube/cache/login")
+  -h, --help              Help for kubectl-login
+      --version           Version for kubectl-login
+```
+
+<!-- /kubectl-login --help -->

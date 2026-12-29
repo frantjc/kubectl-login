@@ -1,15 +1,26 @@
 [modules.kubectl-login-dev]
-source = "."
+source = ".dagger"
 main = true
 
+[modules.dang-sdk]
+source = "dagger.io/sdk/dang"
+
 [modules.go]
-source = "github.com/frantjc/daggerverse/go@4a254cd9ec32a227b6dd39838602c28d953b09b8"
+source = "github.com/frantjc/daggerverse/go@d0e7ae08145284206d0a929c52171512abd17ca8"
 
 [modules.go.settings]
 gitignore = true
 
 [modules.mise]
-source = "github.com/frantjc/daggerverse/mise@508ae6fe018a7ca3e82a77027d7a66d88ebaf4cb"
+source = "github.com/frantjc/daggerverse/mise@d0e7ae08145284206d0a929c52171512abd17ca8"
 
 [modules.mise.settings]
 gitignore = true
+
+[sdks.dang]
+module = "dang-sdk"
+
+[sdks.dang.scopes.".dagger"]
+is-module = true
+name = "kubectl-login-dev"
+clients = ["github.com/frantjc/daggerverse/archive@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/gh@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/go@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/mise@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/upx@d0e7ae08145284206d0a929c52171512abd17ca8", "dagger.io/linux/wolfi@fdec349f9aad840f2853bc2e6534f2555788da04"]

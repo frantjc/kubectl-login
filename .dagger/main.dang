@@ -20,6 +20,39 @@ type KubectlLoginDev {
   }
 
   """
+  Writes `kubectl-login --help`, run with HOME as "~" so that defaults under
+  it read as such, between the "<!-- kubectl-login --help -->" and
+  "<!-- /kubectl-login --help -->" markers in docs/README.md.
+  """
+  docs(ws: Workspace!): Changeset! @generate {
+    let path = "docs/README.md"
+    let start = "<!-- kubectl-login --help -->"
+    let end = "<!-- /kubectl-login --help -->"
+
+    let src = ws.directory("/", include: [path])
+    let doc = src.file(path).contents
+
+    let head = doc.split(start, limit: 2)
+    if (head.length != 2) {
+      raise `${path} has no "${start}" marker`
+    }
+    let tail = head[1].split(end, limit: 2)
+    if (tail.length != 2) {
+      raise `${path} has no "${end}" marker after "${start}"`
+    }
+
+    let help = wolfi
+      .container
+      .withFile("/usr/local/bin/kubectl-login", binary(ws), permissions: 493)
+      .withEnvVariable("HOME", "~")
+      .withExec(["kubectl-login", "--help"]).stdout
+
+    src
+      .withNewFile(path, head[0]! + start + "\n\n```\n" + help + "```\n\n" + end + tail[1]!)
+      .changes(src)
+  }
+
+  """
   Creates a GitHub release for the latest tag with binaries for each
   supported platform.
   """
